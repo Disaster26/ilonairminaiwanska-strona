@@ -458,3 +458,28 @@ html.wp-otw{overflow:hidden}
 /* 23.11 podpis autora cytatu pod opisem cyklu (Rysunki) */
 .cyk-opis .autor{display:flex;align-items:center;gap:.6em;margin-top:.7em;font-style:normal;letter-spacing:.04em;color:var(--szary)}
 .cyk-opis .autor::before{content:"";width:2.2em;height:1px;background:currentColor;opacity:.55}
+
+/* dzial Filmy - karty i panel jak w Wystawach, miniatury 16:9, odtwarzacz po kliknieciu */
+.fil .wk-foto{aspect-ratio:16/9;position:relative}
+.wk-graj{position:absolute;left:14px;bottom:14px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7.5 5l7.5 5-7.5 5z' fill='%23231f20'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .25s ease,background-color .25s}
+.wk:hover .wk-graj{transform:scale(1.08);background-color:#fff}
+.fp-scena{container-type:size}
+.fp-ramka{position:absolute;inset:0;margin:auto;width:min(100cqw,100cqh*16/9);aspect-ratio:16/9;background:#111}
+.fp-ramka iframe{display:block;width:100%;height:100%;border:0}
+.fil-panel .wp-pokaz{grid-template-rows:minmax(0,1fr);padding-bottom:clamp(20px,2vw,44px)}
+.fp-yt{margin:clamp(14px,1.1vw,20px) 0 0;font-size:clamp(14px,.95vw,17px)}
+.fp-yt a{color:var(--ink)}
+.fp-naglowek{margin:clamp(26px,2.2vw,40px) 0 8px;font:400 clamp(14px,.95vw,17px)/1.3 var(--sans,inherit);color:var(--szary);letter-spacing:.04em;text-transform:uppercase}
+.fp-lista{list-style:none;margin:0;padding:0;border-top:1px solid #e6e8eb}
+.fp-lista li{border-bottom:1px solid #e6e8eb}
+.fp-lista button{display:block;width:100%;padding:9px 0 9px 22px;border:0;background:none;cursor:pointer;text-align:left;font:400 clamp(16px,1.02vw,19px)/1.3 var(--serif);color:var(--szary);position:relative}
+.fp-lista button span{white-space:nowrap}
+.fp-lista button::before{content:"";position:absolute;left:4px;top:calc(9px + .65em - 4px);width:8px;height:8px;border-radius:50%;border:1px solid #b8bfc5}
+.fp-lista button:hover{color:var(--ink)}
+.fp-lista button[aria-current]{color:var(--ink)}
+.fp-lista button[aria-current]::before{background:#231f20;border-color:#231f20}
+@media (max-width:899px){
+  .fp-scena{container-type:normal;height:auto}
+  .fp-ramka{position:static;width:100%}
+  .fil-panel .wp-pokaz{padding-bottom:0}
+}
