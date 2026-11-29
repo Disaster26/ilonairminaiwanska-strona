@@ -272,6 +272,213 @@ window.WYSTAWY=[
 1000,
 1600
 ]
+},
+{
+"n": "10",
+"w": 1600,
+"h": 1067,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "11",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "12",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "13",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "14",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "15",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "16",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "17",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "18",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "19",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "20",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "21",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "22",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "23",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "24",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "25",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "26",
+"w": 1600,
+"h": 1097,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "27",
+"w": 1600,
+"h": 1059,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "28",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "29",
+"w": 1600,
+"h": 1071,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "30",
+"w": 1600,
+"h": 933,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "31",
+"w": 1600,
+"h": 900,
+"s": [
+1000,
+1600
+]
+},
+{
+"n": "32",
+"w": 1600,
+"h": 394,
+"s": [
+1000,
+1600
+]
 }
 ]
 },
@@ -2694,7 +2901,7 @@ window.WYSTAWY=[
 "tytul": "",
 "tekst": [
 "…Jest rok 1998. Jedziemy z Mirkiem zakopianką pod dach załadowani obrazami. Koniec marca, sypie śnieg. Za kilka dni – 2 kwietnia otwieramy moją wystawę w Galerii Władysława Hasiora. Dni, które było nam dane spędzić u boku Mistrza, wypełnialiśmy rozmowami. Słuchaliśmy fascynujących opowieści o jego życiu, pracy, artystycznych podróżach. Było też dużo wspomnień z czasów kiedy to Mirek uczył się w szkole Kenara. Były też gorzkie słowa o prowokacjach środowisk, różnych służb, o bojkocie jego galerii i jego osoby. Dziękowaliśmy sobie wzajemnie – on, stary, schorowany mistrz u schyłku swoich dni. My z ogromną radością i wdzięcznością, iż przyjął nas tak serdecznie. Władysław Hasior odchodził w smutku, biedzie, zaniedbany i zapomniany. Zmarł w lipcu 1999 roku.",
-"Muzeum Tatrzańskie i Rada Miasta Zakopanego rok 2018 ogłosiła rokiem Władysława Hasiora w związku z 90 rocznicą urodzin artysty. Przygotowano bogaty program wydarzeń upamiętniających tę wybitną dla światowej sztuki postać. Na Zachodzie okrzyknięto go najzdolniejszym uczniem Rauschenberga i Andy Warhol’a. W Polsce nazwano go prekursorem Pop-Artu i Assemblażu. Od lipca do października trwała wystawa “W Pracowni: Hasior, Brzozowski, Rząsa”. Podczas wernisażu zaprezentowano unikalne rzeźby Hasiora wyrwane po latach z ziemi i zrewitalizowane przez Pracownię Konserwacji warszawskiej ASP. Odbyły się działania performatywne z udziałem publiczności, konferencje naukowe, spotkania. Doceniono a jednocześnie przypomniano jednego z największych współczesnych artystów polskich."
+"Muzeum Tatrzańskie i Rada Miasta Zakopanego rok 2018 ogłosiła rokiem Władysława Hasiora w związku z 90 rocznicą urodzin artysty. Przygotowano bogaty program wydarzeń upamiętniających tę wybitną dla światowej sztuki postać. Na Zachodzie okrzyknięto go najzdolniejszym uczniem Rauschenberga i Andy Warhol’a. W Polsce nazwano go prekursorem Pop-Artu i assemblage’u. Od lipca do października trwała wystawa “W Pracowni: Hasior, Brzozowski, Rząsa”. Podczas wernisażu zaprezentowano unikalne rzeźby Hasiora wyrwane po latach z ziemi i zrewitalizowane przez Pracownię Konserwacji warszawskiej ASP. Odbyły się działania performatywne z udziałem publiczności, konferencje naukowe, spotkania. Doceniono a jednocześnie przypomniano jednego z największych współczesnych artystów polskich."
 ],
 "okl": 0,
 "zdj": [
