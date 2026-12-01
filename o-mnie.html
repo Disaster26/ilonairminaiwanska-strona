@@ -88,7 +88,7 @@
           <li>Dziedziniec Muzeum Zamku w Janowcu (performance). 2012</li>
           <li>Puławska Galeria Sztuki. Puławy 2011</li>
           <li>Galeria MDK. Grójec 2010</li>
-          <li>Galearnia The Two of Use. Warszawa 2010</li>
+          <li>Galeria The Two of Us. Warszawa 2010</li>
           <li>Pokaz plenerowy (performance). Rogów 2009</li>
           <li>Galeria Prosta 7. Wyszków 2009</li>
           <li>Muzeum Przyrodnicze. Kazimierz Dolny 2009</li>
@@ -122,7 +122,7 @@
           <li><i>20 lat Kazimierskiej Konfraterni Sztuki - Kolonii artystycznej</i>. Galeria Pałacowa. Radzyń Podlaski 2025</li>
           <li>Ten. Międzynarodowe Biennale Akwareli Baltic Bridges. Kowno 2024</li>
           <li><i>Międzynarodowe Spotkania w Krzemieńcu</i>. BWA. Zamość 2018</li>
-          <li><i>Międzynarodowe Spotkania w Krzemieńcu</i>. BWA. Ostrowiec Swiętokrzyski 2018</li>
+          <li><i>Międzynarodowe Spotkania w Krzemieńcu</i>. BWA. Ostrowiec Świętokrzyski 2018</li>
           <li><i>Międzynarodowe Spotkania w Krzemieńcu</i>. Muzeum Narodowe w Przemyślu. Przemyśl 2017</li>
           <li><i>Międzynarodowe Spotkania w Krzemieńcu</i>. Muzeum Kresów. Lubaczów 2017</li>
           <li><i>Kolory Piątej Ewangelii</i>. Lublin 2015</li>
@@ -156,7 +156,7 @@
           <li><i>Międzynarodowe Triennale Grafiki</i>. Osaka 1991</li>
           <li><i>Sztuka Europy Wschodniej</i>. Utrecht 1989</li>
           <li><i>100 Kolorów</i>. Amsterdam 1989</li>
-          <li><i>Młoda Sztuka z Polski i Holandii</i>. Kaługa.1989</li>
+          <li><i>Młoda Sztuka z Polski i Holandii</i>. Kaługa 1989</li>
         </ul>
       </section>
 
@@ -170,6 +170,14 @@
     </div>
   </div>
 </div>
+<script>
+/* teksty po prawej zaczynaja sie na linii pozycji "O mnie" w menu */
+(function(){var g=document.querySelector('.omnie2'),a=document.querySelector('.nav a[aria-current]');if(!g||!a)return;
+function u(){if(!a.offsetParent||innerWidth<900){g.style.gridTemplateColumns='';return}
+var x=a.getBoundingClientRect().left-g.getBoundingClientRect().left,gap=parseFloat(getComputedStyle(g).columnGap)||0,w=x-gap;
+g.style.gridTemplateColumns=w>240?w+'px minmax(0,1fr)':''}
+u();addEventListener('resize',u);addEventListener('load',u);if(document.fonts)document.fonts.ready.then(u)})();
+</script>
 </main>
 <footer class="stopka">
   <div class="st-siatka">

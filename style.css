@@ -485,7 +485,7 @@ html.wp-otw{overflow:hidden}
 }
 
 /* ---------- O mnie: plansza ze zdjeciem stoi po lewej, teksty przewijane po prawej ---------- */
-.omnie2{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,4.6vw,110px);align-items:start}
+.omnie2{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(28px,3.2vw,80px);align-items:start}
 .om-lewa{position:sticky;top:clamp(14px,1.6vw,28px)}
 .om-lewa .tytul{margin:0 0 clamp(14px,1.4vw,26px)}
 .om-lewa figure{margin:0}
