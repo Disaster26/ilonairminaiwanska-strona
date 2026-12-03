@@ -433,6 +433,14 @@ html.wp-otw{overflow:hidden}
 .lb-nav svg{width:18px;height:18px;fill:none;stroke:#444;stroke-width:1.4}
 .lb-nav .licz{display:inline-block;min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
 .lb[data-gal] img{max-height:calc(86vh - 50px)}
+/* 03.12: podpis pod duzym obrazem (miniatury Prapamieci), jak w panelu Obrazy: tytul + technika kursywa */
+.lb-pod{margin:0;justify-self:center;max-width:94vw;font:400 clamp(17px,1.22vw,23px)/1.35 var(--serif);color:var(--ink);text-align:left}
+.lb-pod[hidden]{display:none}
+.lb-pod .t{display:block}
+.lb-pod .x{display:block;font-style:italic}
+.lb[data-pod] .lb-in{align-content:center;row-gap:12px;padding-bottom:84px}
+.lb[data-pod] img{max-height:calc(100vh - 56px - 84px - 12px - 3.6em)}
+@media (max-width:899px){.lb-pod{font-size:15.5px}}
 
 /* 16.11 wieczor: plansza galerii (Prapamiec, Metamorfozy...) miesci sie w calosci w oknie laptopa:
    wysokosc obrazu liczy main.js z wysokosci okna (logo, panel, obraz, miniatury i licznik bez przewijania) */

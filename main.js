@@ -12,11 +12,45 @@
     window.addEventListener('resize',function(){if(window.innerWidth>1179)zamknij()});
   }
 
+  // podpis: twarda spacja tylko w datach, wymiarach i numerze Kin (nigdy wewnatrz daty), tytuly zawijaja sie normalnie
+  function lam(t){return String(t||'').replace(/(\d\.?) (?=\d)/g,'$1 ').replace(/(\d) x (?=\d)/g,'$1 x ').replace(/(\d) (?=cm\b)/g,'$1 ').replace(/\bKin (\d+) (?=\p{Lu}{2,})/gu,'Kin $1 ')}
+
   // lightbox
-  var lb=d.getElementById('lb'),lbi=d.getElementById('lb-img');
+  var lb=d.getElementById('lb'),lbi=d.getElementById('lb-img'),lbNav=null,lbL=null,lbKrok=null,pod=null;
   function pokaz(src,alt){if(!lb)return;lbi.src=src;lbi.alt=alt||'';if(lb.showModal&&!lb.open)lb.showModal();}
-  d.addEventListener('click',function(e){var t=e.target.closest('[data-full]');if(!t)return;e.preventDefault();pokaz(t.getAttribute('data-full'),(t.querySelector('img')||{}).alt||t.getAttribute('aria-label'))});
-  if(lb){d.getElementById('lb-x').addEventListener('click',function(){lb.close()});lb.addEventListener('click',function(e){if(e.target!==lbi&&!e.target.closest('.lb-nav'))lb.close()});}
+  // podpis pod duzym obrazem ma szerokosc obrazu (lewa krawedz rowno z obrazem)
+  function podSzer(){if(pod&&!pod.hidden&&lbi.offsetWidth)pod.style.width=lbi.offsetWidth+'px'}
+  if(lb){
+    // strzalki i licznik w stalym miejscu na dole ekranu (16.11)
+    lbNav=d.createElement('div');lbNav.className='lb-nav';lbNav.hidden=true;
+    lbNav.innerHTML='<button type="button" data-k="-1" aria-label="Poprzedni obraz"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5"/></svg></button><span class="licz"></span><button type="button" data-k="1" aria-label="Następny obraz"><svg viewBox="0 0 16 16"><path d="M5.5 2.5L11 8l-5.5 5.5"/></svg></button>';
+    lb.querySelector('.lb-in').appendChild(lbNav);lbL=lbNav.querySelector('.licz');
+    lbNav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){if(lbKrok)lbKrok(+b.dataset.k)})});
+    pod=d.createElement('p');pod.className='lb-pod';pod.hidden=true;pod.innerHTML='<span class="t"></span><span class="x"></span>';
+    lbi.parentNode.insertBefore(pod,lbi.nextSibling);
+    lbi.addEventListener('load',podSzer);window.addEventListener('resize',podSzer);
+    lb.addEventListener('close',function(){delete lb.dataset.gal;delete lb.dataset.pod;lbNav.hidden=true;pod.hidden=true;lbKrok=null});
+    d.getElementById('lb-x').addEventListener('click',function(){lb.close()});
+    lb.addEventListener('click',function(e){if(e.target!==lbi&&!e.target.closest('.lb-nav,.lb-pod'))lb.close()});
+    d.addEventListener('keydown',function(e){if(!lb.open||!lb.dataset.gal||!lbKrok)return;if(e.key==='ArrowRight'){e.preventDefault();lbKrok(1)}if(e.key==='ArrowLeft'){e.preventDefault();lbKrok(-1)}});
+    var lx=null;
+    lbi.addEventListener('touchstart',function(e){lx=e.touches[0].clientX},{passive:true});
+    lbi.addEventListener('touchend',function(e){if(lx===null||!lb.dataset.gal||!lbKrok)return;var dx=e.changedTouches[0].clientX-lx;lx=null;if(Math.abs(dx)>40)lbKrok(dx<0?1:-1)});
+  }
+  // galeria miniatur (Prapamiec, zajawka na glownej): duzy obraz z podpisem jak w panelu Obrazy (tytul + technika), strzalki i licznik
+  function galeria(t){
+    var g=t.closest('[data-galeria]'),bs=Array.prototype.slice.call(g.querySelectorAll('[data-full]')),j=bs.indexOf(t);
+    function stan(){var b=bs[j];pokaz(b.getAttribute('data-full'),(b.querySelector('img')||{}).alt);
+      pod.querySelector('.t').textContent=lam(b.dataset.t||'');pod.querySelector('.x').textContent=lam(b.dataset.x||g.dataset.x||'');
+      pod.hidden=false;lb.dataset.pod='1';podSzer();
+      if(bs.length>1){lb.dataset.gal='1';lbNav.hidden=false;lbL.textContent=(j+1)+' / '+bs.length;
+        lbNav.querySelector('[data-k="-1"]').disabled=j===0;lbNav.querySelector('[data-k="1"]').disabled=j===bs.length-1}}
+    lbKrok=function(k){var n=j+k;if(n<0||n>=bs.length)return;j=n;stan()};
+    stan();
+  }
+  d.addEventListener('click',function(e){var t=e.target.closest('[data-full]');if(!t)return;e.preventDefault();
+    if(lb&&t.closest('[data-galeria]')){galeria(t);return}
+    pokaz(t.getAttribute('data-full'),(t.querySelector('img')||{}).alt||t.getAttribute('aria-label'))});
   d.addEventListener('keydown',function(e){if(e.key==='Escape')zamknij()});
 
   // karuzele: palec, mysz, strzalki, licznik
@@ -49,8 +83,6 @@
     var opis=d.getElementById('opis'),ot=d.getElementById('o-t'),ox=d.getElementById('o-x'),licz=d.getElementById('o-licz'),pr=d.getElementById('o-prev'),nx=d.getElementById('o-next'),mini=d.getElementById('miniatury'),scena=d.getElementById('scena');
     var cur=null,i=0,box=d.querySelector('.obraz-box'),opisO=d.querySelector('.opis-obrazu'),nawO=d.getElementById('o-nawig');
     var pusty=d.createElement('p');pusty.className='puste';
-    // podpis: twarda spacja tylko w datach, wymiarach i numerze Kin (nigdy wewnatrz daty), tytuly zawijaja sie normalnie w kolumnie
-    function lam(t){return String(t||'').replace(/(\d\.?) (?=\d)/g,'$1\u00a0').replace(/(\d) x (?=\d)/g,'$1\u00a0x\u00a0').replace(/(\d) (?=cm\b)/g,'$1\u00a0').replace(/\bKin (\d+) (?=\p{Lu}{2,})/gu,'Kin\u00a0$1\u00a0')}
     // Prapamiec: kilka szerokosci WebP (800/1200/oryginal), przegladarka bierze najmniejsza ostra
     var ROZM='(min-width:900px) 62vw, 100vw';
     function zestaw(o){if(!o.v)return '';var b='img/o/'+o.f.replace(/\.webp$/,'');return (o.s||[800,1200]).map(function(s){return b+'-'+s+'.webp '+s+'w, '}).join('')+'img/o/'+o.f+' '+o.w+'w'}
@@ -158,23 +190,12 @@
       if(window.innerWidth<900){var y=scena.getBoundingClientRect().top+window.scrollY-90;window.scrollTo({top:y,behavior:'smooth'})}})});
     pr.addEventListener('click',function(){if(i>0){i--;rysuj()}});
     nx.addEventListener('click',function(){if(i<C[cur].obr.length-1){i++;rysuj()}});
-    d.addEventListener('keydown',function(e){if(lb&&lb.open){if(lb.dataset.gal){if(e.key==='ArrowRight'){e.preventDefault();lbKrok(1)}if(e.key==='ArrowLeft'){e.preventDefault();lbKrok(-1)}}return;}if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')nx.click();if(e.key==='ArrowLeft')pr.click()});
-    // lightbox galerii: strzalki i licznik w stalym miejscu na dole ekranu (16.11)
-    var lbNav=null,lbL=null;
-    if(lb){
-      lbNav=d.createElement('div');lbNav.className='lb-nav';lbNav.hidden=true;
-      lbNav.innerHTML='<button type="button" data-k="-1" aria-label="Poprzedni obraz"><svg viewBox="0 0 16 16"><path d="M10.5 2.5L5 8l5.5 5.5"/></svg></button><span class="licz"></span><button type="button" data-k="1" aria-label="Następny obraz"><svg viewBox="0 0 16 16"><path d="M5.5 2.5L11 8l-5.5 5.5"/></svg></button>';
-      lb.querySelector('.lb-in').appendChild(lbNav);lbL=lbNav.querySelector('.licz');
-      lbNav.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){lbKrok(+b.dataset.k)})});
-      lb.addEventListener('close',function(){delete lb.dataset.gal;lbNav.hidden=true});
-    }
+    d.addEventListener('keydown',function(e){if(lb&&lb.open)return;if(e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight')nx.click();if(e.key==='ArrowLeft')pr.click()});
+    // lightbox galerii (strzalki i licznik wspolne, wyzej)
     function lbStan(){var c=C[cur],o=c.obr[i];lbi.src='img/o/'+o.f;lbi.alt=img.alt;lbL.textContent=(i+1)+' / '+c.obr.length;
       lbNav.querySelector('[data-k="-1"]').disabled=i===0;lbNav.querySelector('[data-k="1"]').disabled=i===c.obr.length-1}
-    function lbKrok(k){var n=i+k;if(n<0||n>=C[cur].obr.length)return;i=n;rysuj();lbStan()}
-    img.addEventListener('click',function(){if(!lb||C[cur].obr.length<2)return;setTimeout(function(){if(!lb.open)return;lb.dataset.gal='1';lbNav.hidden=false;lbStan()},0)});
-    var lx=null;
-    if(lb){lbi.addEventListener('touchstart',function(e){lx=e.touches[0].clientX},{passive:true});
-      lbi.addEventListener('touchend',function(e){if(lx===null||!lb.dataset.gal)return;var dx=e.changedTouches[0].clientX-lx;lx=null;if(Math.abs(dx)>40)lbKrok(dx<0?1:-1)});}
+    function obrKrok(k){var n=i+k;if(n<0||n>=C[cur].obr.length)return;i=n;rysuj();lbStan()}
+    img.addEventListener('click',function(){if(!lb||C[cur].obr.length<2)return;setTimeout(function(){if(!lb.open)return;lb.dataset.gal='1';lbKrok=obrKrok;lbNav.hidden=false;lbStan()},0)});
     var tx=null;
     img.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
     img.addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>40){(dx<0?nx:pr).click()}});
